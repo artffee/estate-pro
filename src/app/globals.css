@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #08070a;
+  color: #ededed;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: rgba(196, 154, 60, 0.30);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2c;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    letter-spacing: -0.035em;
+  }
+}
+
+@layer components {
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-500;
+  }
+  .hairline {
+    @apply border-t border-white/[0.06];
+  }
+  .surface {
+    @apply rounded-lg border border-white/[0.06] bg-white/[0.02];
+  }
+  .surface-hover {
+    @apply transition-colors hover:border-white/[0.10] hover:bg-white/[0.03];
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/10 bg-transparent px-5 py-2.5 text-sm font-medium text-neutral-200 transition-colors hover:border-white/25 hover:bg-white/[0.03] disabled:opacity-60;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold-400 px-5 py-2.5 text-sm font-medium text-ink-900 transition-colors hover:bg-gold-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .input {
+    @apply w-full rounded-md border border-white/10 bg-white/[0.02] px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-white/30 focus:outline-none focus:ring-0;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-300;
+  }
+}
+
+/* Subtle scroll-fade-in. Apply with .reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: reveal 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+}
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
